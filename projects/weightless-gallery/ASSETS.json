@@ -1,0 +1,41 @@
+{
+  "original": [
+    {
+      "asset": "三件装置、观测器、平台、建筑及表面",
+      "source": "src/world.mjs",
+      "method": "原创程序几何、Canvas纹理与材质编排"
+    },
+    {
+      "asset": "作品名称、说明、展览文字",
+      "source": "src/data.mjs and index.html",
+      "scope": "原创虚构概念展"
+    },
+    {
+      "asset": "r3轨道、取景、响应与媒体控制图形",
+      "source": "index.html, src/controls-r3.css",
+      "method": "原创SVG与代码绘制；不分发参考品牌素材"
+    }
+  ],
+  "third_party": [
+    {
+      "name": "Three.js",
+      "version": "0.183.2",
+      "license": "MIT",
+      "notice": "licenses/THREE-MIT.txt",
+      "addons": [
+        "OrbitControls",
+        "RoomEnvironment",
+        "BufferGeometryUtils"
+      ]
+    },
+    {
+      "name": "Vite",
+      "version": "7.2.4",
+      "license": "MIT",
+      "notice": "licenses/VITE-MIT.md"
+    }
+  ],
+  "fonts": "系统字体，不分发字体文件",
+  "external_media": false,
+  "audio": false
+}

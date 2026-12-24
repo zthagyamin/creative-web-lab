@@ -1,0 +1,31 @@
+.experiment--space{background:#030512;color:#eff2ff;overflow:clip}
+.experiment--space .exp-header{position:fixed}
+.journey{position:relative;background:#030512;isolation:isolate}
+.journey-screen{position:fixed;inset:0;overflow:clip}
+.journey-stage,.journey-stage canvas,.journey-shade{position:absolute;inset:0;width:100%;height:100%}
+.journey-stage canvas{display:block;pointer-events:none}
+.journey-distance{height:520vh;min-height:2600px;pointer-events:none}
+.journey-shade{pointer-events:none;background:linear-gradient(90deg,rgba(2,4,15,.66),transparent 49%),linear-gradient(0deg,rgba(2,4,15,.72),transparent 23%),linear-gradient(180deg,rgba(2,4,15,.38),transparent 15%)}
+.journey-copy{position:absolute;left:7%;top:24%;max-width:470px;pointer-events:none}
+.journey-chapter{font:500 12px/1.5 'Microsoft YaHei',sans-serif;letter-spacing:.25em;color:#c0bfdf;margin:0 0 22px}
+.journey-copy h1{font:500 clamp(58px,7.4vw,112px)/1.08 'Microsoft YaHei',sans-serif;letter-spacing:-.055em;margin:0;color:#f1f1ff;text-shadow:0 3px 40px rgba(3,5,18,.25)}
+.journey-description{font-size:13px;line-height:1.9;color:#bdc6e2;margin-top:25px;max-width:280px}
+.journey[data-chapter="2"] .journey-copy{left:auto;right:8%;top:21%;text-align:right}
+.journey[data-chapter="2"] .journey-copy h1{font-size:clamp(52px,6.5vw,92px)}
+.journey[data-chapter="2"] .journey-shade{background:linear-gradient(270deg,rgba(2,4,15,.72),transparent 55%),linear-gradient(0deg,rgba(2,4,15,.72),transparent 23%)}
+.journey[data-chapter="3"] .journey-shade{background:linear-gradient(90deg,rgba(2,4,15,.82),rgba(2,4,15,.2) 43%,transparent 60%),linear-gradient(0deg,rgba(2,4,15,.72),transparent 23%)}
+.journey[data-chapter="2"] .journey-description{margin-left:auto}
+.journey[data-chapter="3"] .journey-copy{top:26%;max-width:560px}
+.journey[data-chapter="3"] .journey-copy h1{font-size:clamp(45px,5.2vw,78px)}
+.journey-navigation{position:absolute;right:3.4%;bottom:23%;display:grid;gap:10px}
+.journey-navigation button{pointer-events:auto;background:transparent;border:0;color:#8894b4;cursor:pointer;display:flex;align-items:center;gap:11px;justify-content:flex-end;font-size:10px;min-height:28px;padding:3px 0 3px 12px}
+.journey-nav-line{width:12px;height:1px;background:#536080;transition:width .2s,background .2s}
+.journey-navigation button[aria-current]{color:#eef0ff}.journey-navigation button[aria-current] .journey-nav-line{width:30px;background:#c7c4ff}
+.journey-footer{position:absolute;bottom:0;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;padding:25px 0 28px;font-size:10px;color:#aab4d1;border-top:1px solid rgba(165,179,219,.25)}
+.journey-footer::before{content:'';position:absolute;top:-1px;left:0;width:100%;height:1px;background:#d1cbff;transform:scaleX(var(--journey-progress,0));transform-origin:left}
+.journey-scroll-hint b{display:inline-block;margin-left:15px;font-size:16px;font-weight:400}.journey-position{font-size:12px;color:#d0d4e9}
+.journey-replay{pointer-events:auto;background:transparent;border:0;border-bottom:1px solid #c9c6ea;color:#eceaff;padding:8px 0;margin-top:16px;font-size:13px;cursor:pointer}.journey-replay span{margin-left:25px}
+.journey [hidden]{display:none!important}.journey-error{margin:120px 8%;max-width:300px;font-size:16px;line-height:1.7}
+@media(max-width:700px){.journey-copy{left:7%;top:24%;max-width:84%}.journey-copy h1{font-size:clamp(53px,14vw,85px)}.journey-description{font-size:12px;margin-top:18px}.journey-chapter{font-size:11px;margin-bottom:15px}.journey[data-chapter="2"] .journey-copy{right:7%;top:20%}.journey[data-chapter="3"] .journey-copy{top:25%;left:7%;max-width:85%}.journey[data-chapter="3"] .journey-copy h1{font-size:clamp(34px,9vw,56px)}.journey-navigation{right:5%;bottom:15%;gap:3px}.journey-navigation button{font-size:10px;min-height:29px}.journey-footer{left:6%;right:6%;padding:18px 0 22px}.journey-scroll-hint{max-width:200px;line-height:1.6}.journey-distance{height:500vh;min-height:2300px}}
+@media(prefers-reduced-motion:reduce){.journey-nav-line{transition:none}}
+.journey[data-quiet=true] .journey-nav-line{transition:none}

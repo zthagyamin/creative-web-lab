@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>旅程偏好切换测试夹具：仅 JavaScript 模拟</title>
+  <script>
+    const query='(prefers-reduced-motion: reduce)';
+    const nativeMatchMedia=window.matchMedia.bind(window),nativePreference=nativeMatchMedia(query);
+    let override=null;
+    const preference=new EventTarget();
+    Object.defineProperties(preference,{matches:{get:()=>override??nativePreference.matches},media:{value:query},onchange:{value:null,writable:true}});
+    window.matchMedia=q=>q===query?preference:nativeMatchMedia(q);
+    nativePreference.addEventListener('change',()=>{if(override===null)preference.dispatchEvent(new Event('change'));});
+    window.setTestPreference=value=>{override=value;preference.dispatchEvent(new Event('change'));};
+  </script>
+  <style>
+    #fixture-controls{position:fixed;top:80px;left:18px;z-index:1000;max-width:310px;padding:12px;background:#fff;color:#171724;font:12px/1.5 sans-serif;border:1px solid #555}
+    #fixture-controls p{margin:0 0 7px}#fixture-controls button{font:inherit;margin:2px;padding:4px}
+    #fixture-result{display:block;max-width:290px;margin-top:6px;overflow-wrap:anywhere}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <aside id="fixture-controls"><p>开发测试：只模拟 JavaScript 偏好。<br>不改变系统设置或 CSS 媒体查询。</p>
+    <button id="fixture-mid">定位到滚动中点</button><button data-preference="reduce">模拟减弱动态</button><button data-preference="normal">模拟正常动态</button>
+    <output id="fixture-result" aria-live="polite">尚未切换</output>
+  </aside>
+  <script type="module" src="/src/main.js"></script>
+  <script>
+    const result=document.querySelector('#fixture-result');
+    document.querySelector('#fixture-mid').addEventListener('click',()=>{const journey=document.querySelector('.journey');if(journey)window.scrollTo({top:journey.getBoundingClientRect().top+scrollY+(journey.offsetHeight-innerHeight)*.5,behavior:'instant'});});
+    for(const button of document.querySelectorAll('[data-preference]'))button.addEventListener('click',()=>{
+      const journey=document.querySelector('.journey'),before=journey?.dataset.renderProgress;
+      window.setTestPreference(button.dataset.preference==='reduce');
+      const immediate=journey?.dataset.renderProgress;
+      requestAnimationFrame(()=>{result.textContent=JSON.stringify({before,immediate,firstFrame:journey?.dataset.renderProgress,cssReduced:nativePreference.matches});});
+    });
+  </script>
+</body>
+</html>

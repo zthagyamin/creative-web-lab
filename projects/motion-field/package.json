@@ -1,0 +1,14 @@
+{
+  "name": "motion-field-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader native --host 127.0.0.1 --port 4323 --strictPort",
+    "build": "vite build --configLoader native",
+    "preview": "vite preview --configLoader native --host 127.0.0.1 --port 4322 --strictPort",
+    "test": "node --test"
+  },
+  "dependencies": { "three": "0.183.2" },
+  "devDependencies": { "vite": "7.2.4" }
+}

@@ -1,0 +1,77 @@
+name: Deploy Creative Web Lab to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Test & build motion-field
+        working-directory: projects/motion-field
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Test & build weightless-gallery
+        working-directory: projects/weightless-gallery
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Test wake-coffee
+        working-directory: projects/wake-coffee
+        run: |
+          npm test
+
+      - name: Assemble static site
+        run: |
+          mkdir -p _site/motion-field _site/weightless-gallery _site/wake-coffee _site/resonance-exhibition
+          cp index.html _site/index.html
+          cp -r projects/motion-field/dist/. _site/motion-field/
+          cp -r projects/weightless-gallery/dist/. _site/weightless-gallery/
+          cp projects/wake-coffee/index.html _site/wake-coffee/index.html
+          cp -r projects/wake-coffee/src _site/wake-coffee/src
+          cp -r projects/wake-coffee/assets _site/wake-coffee/assets
+          cp -r projects/resonance-exhibition/. _site/resonance-exhibition/
+          touch _site/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

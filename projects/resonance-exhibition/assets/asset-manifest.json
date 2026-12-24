@@ -1,0 +1,72 @@
+[
+  {
+    "path": "dist/assets/BoomBox-inspection.json",
+    "bytes": 1412,
+    "sha256": "8a18a8f7abef82da2c0531eb8a033354f9f21e59ce548eecebec9fe5e7304491"
+  },
+  {
+    "path": "dist/assets/BoomBox-LICENSE.md",
+    "bytes": 770,
+    "sha256": "0fbb151acb88aadda72f05c54c05429bfae2c8af0b0f1ddc0c636be3a55da4c0"
+  },
+  {
+    "path": "dist/assets/BoomBox-README.md",
+    "bytes": 1000,
+    "sha256": "4a0ba4006d903b85dea52788053399d835b22ebb3ab4b1e305ccee103d7b2271"
+  },
+  {
+    "path": "dist/assets/BoomBox.glb",
+    "bytes": 10614184,
+    "sha256": "f8b918445ebdd006768232205a62f5182d2208ca57f84c6ccc084943c0bc8f15"
+  },
+  {
+    "path": "dist/assets/LICENSE-SpaceGrotesk-OFL.txt",
+    "bytes": 4495,
+    "sha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72"
+  },
+  {
+    "path": "dist/assets/sky.hdr",
+    "bytes": 4225710,
+    "sha256": "a8924a59217b2cdc775459b960d638451dc1452e874d49cbe88c32a520aa828c"
+  },
+  {
+    "path": "dist/assets/SpaceGrotesk-Latin.woff2",
+    "bytes": 22288,
+    "sha256": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d"
+  },
+  {
+    "path": "dist/vendor/BufferGeometryUtils.js",
+    "bytes": 31918,
+    "sha256": "3a6701d824adfe05dc28c09b6c1d64aeab9a183bc3b944d85f15f596e5c6c2b3"
+  },
+  {
+    "path": "dist/vendor/GLTFLoader.js",
+    "bytes": 108527,
+    "sha256": "1f9b02acfbf219a6ebb77f09e355500449a3ba9e6a77d87e0de72c0b9315ea4e"
+  },
+  {
+    "path": "dist/vendor/LICENSE-motion.md",
+    "bytes": 1100,
+    "sha256": "1bf0dc3f7727723e5a032ed12164a47cf92c05204cb1a3485f123c24e2833ed1"
+  },
+  {
+    "path": "dist/vendor/LICENSE-three.txt",
+    "bytes": 1081,
+    "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+  },
+  {
+    "path": "dist/vendor/motion.js",
+    "bytes": 172010,
+    "sha256": "69c327fe2d655b3da6112e5723c6ea85c29b063e59fa5471e6ebbc96a087b39d"
+  },
+  {
+    "path": "dist/vendor/RGBELoader.js",
+    "bytes": 11389,
+    "sha256": "86f2ee7669e59f307b778515356148358a8898ddbe217b42f5b66979b3a324aa"
+  },
+  {
+    "path": "dist/vendor/three.module.js",
+    "bytes": 1272972,
+    "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+  }
+]

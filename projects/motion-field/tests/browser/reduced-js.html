@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>减弱动态 JavaScript 测试夹具</title>
+  <script>
+    // Test only: simulates the JavaScript MediaQueryList; it does not emulate CSS media or the OS setting.
+    const nativeMatchMedia = window.matchMedia.bind(window);
+    const reduced = new EventTarget();
+    Object.defineProperties(reduced, {
+      matches: { value: true },
+      media: { value: '(prefers-reduced-motion: reduce)' },
+      onchange: { value: null, writable: true }
+    });
+    window.matchMedia = query => query === '(prefers-reduced-motion: reduce)' ? reduced : nativeMatchMedia(query);
+  </script>
+</head>
+<body><div id="app"></div><script type="module" src="/src/main.js"></script></body>
+</html>

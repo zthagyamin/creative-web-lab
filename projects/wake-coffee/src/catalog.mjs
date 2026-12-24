@@ -1,0 +1,40 @@
+// Original concept catalog. All amounts are illustrative CNY cents.
+// These products do not assert a real origin, certification, or available batch.
+export const products = Object.freeze([
+  Object.freeze({
+    id: 'fruit',
+    name: '晴天果汁',
+    english: 'SUNNY',
+    tag: '明亮果香',
+    notes: Object.freeze(['柑橘', '莓果', '蜂蜜']),
+    description: '原创概念豆款。想象一口柑橘与莓果的明亮，给今天一个轻快开场。风味与价格仅作体验示例。',
+    roast: '中浅烘焙',
+    color: '#E5FF32',
+    prices: Object.freeze({ 250: 7800, 500: 13800 }),
+    image: './assets/fruit.png',
+  }),
+  Object.freeze({
+    id: 'nut',
+    name: '榛好日常',
+    english: 'DAILY',
+    tag: '温润坚果',
+    notes: Object.freeze(['榛果', '焦糖', '饼干']),
+    description: '原创概念豆款。用榛果与焦糖的温暖联想，陪你把平常的一天过好。风味与价格仅作体验示例。',
+    roast: '中度烘焙',
+    color: '#2436E9',
+    prices: Object.freeze({ 250: 6800, 500: 11800 }),
+    image: './assets/nut.png',
+  }),
+  Object.freeze({
+    id: 'dark',
+    name: '深夜电台',
+    english: 'AFTER HOURS',
+    tag: '浓郁可可',
+    notes: Object.freeze(['黑巧', '可可', '烤坚果']),
+    description: '原创概念豆款。让可可与黑巧的醇厚联想，成为忙碌之后的低频背景。风味与价格仅作体验示例。',
+    roast: '深度烘焙',
+    color: '#20201E',
+    prices: Object.freeze({ 250: 6200, 500: 10800 }),
+    image: './assets/dark.png',
+  }),
+]);

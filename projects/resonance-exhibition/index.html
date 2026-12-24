@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114"><meta name="description" content="一件声音器物的数字展览。从金属表面，到看不见的声场。实时3D与互动光影。">
+  <title>RESONANCE — 声音的形状</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23ef4936'/%3E%3Cpath d='M20 54V25h19q17 0 17 12t-17 12H20m20 0 16 15' stroke='%23101114' stroke-width='7' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="vendor/motion.js"></script><script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#object">跳到展览内容</a>
+  <div id="stage" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="masthead"><a href="#top" class="wordmark" aria-label="Resonance 卷首">R<span class="mark">↗</span></a><span class="edition">独立声音器物展<br><b>OBJECT STUDY — 001</b></span><button id="ambient" class="quiet" aria-pressed="false"><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i></span><span>暂停环境</span></button></header>
+  <nav class="chapter-nav" aria-label="展览章节"><a href="#top" class="active" aria-label="序章"><span>00</span><i></i></a><a href="#object" aria-label="器物"><span>01</span><i></i></a><a href="#field" aria-label="声场"><span>02</span><i></i></a></nav>
+  <main id="page">
+    <section id="top" class="chapter hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span> A DIGITAL LISTENING ROOM</p><h1 id="hero-title">让声音<br>留下形状<span class="red">。</span></h1><p class="intro">声音离开之后，<br>器物仍在诉说。</p><button class="primary enter" disabled><span>准备展品中</span><span class="arrow" aria-hidden="true">↗</span></button><p id="load-status" role="status" class="load-status">正在铺设光线与材质…</p></div>
+      <div class="object-caption"><span class="red">●</span><span>BOOM BOX<br><b>一件便携收音机的数字肖像</b></span><span class="caption-index">01 / 03</span></div>
+      <div class="hero-base"><div class="giant" aria-hidden="true">RESONANCE</div><a href="#object" class="scroll-cue">向下，走近一点 <span aria-hidden="true">↓</span></a><span class="base-note">FORM / LIGHT / FREQUENCY</span></div>
+    </section>
+    <section id="object" class="chapter object-chapter" aria-labelledby="object-title">
+      <div class="editorial"><p class="eyebrow red">01 — THE OBJECT</p><h2 id="object-title">有分量的<br><em>安静。</em></h2><p class="body-copy">按键、网孔、磨损的边缘。<br>这是一件为声音而生的器物，<br>也是一座可以用光阅读的微型建筑。</p><div class="study-notes"><span class="note-number">A.</span><p>拖动观察，或让镜头靠近。<br>把视线留在一个细节上。</p></div><button class="text-action enter" disabled>进入器物研究 <span aria-hidden="true">↗</span></button></div>
+      <div class="material-label" aria-hidden="true"><span>表面研究</span><b>LIGHT<br>ON SURFACE.</b><span>不是换一层颜色，<br>而是换一种观看。</span></div>
+    </section>
+    <section id="field" class="chapter field-chapter" aria-labelledby="field-title">
+      <div class="field-head"><p class="eyebrow">02 — THE INVISIBLE</p><h2 id="field-title">看见<br><span>余波。</span></h2></div>
+      <div class="field-bottom"><p>看不见的声音，有了可触碰的轨迹。<br>移动指针或轻触，让声场偏离原有的秩序。</p><button id="pulse" class="primary"><span>拨动声场</span><span class="arrow" aria-hidden="true">↗</span></button></div>
+      <span class="field-caption">INTERACTIVE FIELD / 声场为艺术化表达，并非声学测量</span>
+    </section>
+    <footer id="colophon"><div class="footer-title">余音，<br>留给你。</div><div class="credits"><p>RESONANCE 是一场关于器物与感知的数字展览。<br>页面、灯光、镜头与声场为本次设计；器物采用开放授权模型。</p><p>3D：<a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/BoomBox" target="_blank" rel="noopener">Microsoft / Khronos BoomBox ↗</a> · 模型 CC0<br>环境：<a href="https://polyhaven.com/a/qwantani_afternoon_puresky" target="_blank" rel="noopener">Poly Haven ↗</a> · CC0<br>Motion 14.5 / Three.js 0.160.1 · MIT</p><a class="text-action" href="#top">重新观看 <span aria-hidden="true">↑</span></a></div><div class="footer-bottom"><span>RESONANCE / 2026</span><span>AN INDEPENDENT DIGITAL EXHIBITION</span></div></footer>
+  </main>
+  <div id="inspector" class="inspector" hidden role="dialog" aria-modal="true" aria-label="器物研究">
+    <div class="inspect-header"><span class="eyebrow">OBJECT STUDY / 001</span><button id="close" class="close-button">返回展览 <span aria-hidden="true">×</span></button></div>
+    <div id="drag-area" class="drag-area" aria-label="拖动旋转器物" tabindex="0" role="group"><span class="drag-hint">拖动旋转 · 方向键微调</span></div>
+    <div class="inspect-copy"><p class="red eyebrow">BOOM BOX</p><h2 id="view-title">器物全貌</h2><p id="view-description">留意网孔与按键，光如何经过不同表面。</p></div>
+    <div class="inspect-controls"><div class="view-tabs" role="group" aria-label="镜头位置"><button data-view="whole" aria-pressed="true"><span>01</span>全貌<i></i></button><button data-view="front" aria-pressed="false"><span>02</span>正面<i></i></button><button data-view="detail" aria-pressed="false"><span>03</span>近看<i></i></button></div><div class="light-controls"><button id="light" aria-pressed="false"><span class="light-orb" aria-hidden="true"></span><span>切换至冷光</span></button><span id="camera-status" role="status">镜头已抵达</span></div></div>
+  </div>
+  <noscript><div class="noscript">这场互动展览需要 JavaScript。你仍可阅读页面文字与素材来源。</div></noscript>
+</body></html>

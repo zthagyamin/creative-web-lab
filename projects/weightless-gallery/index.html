@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e8e7e2"><meta name="description" content="悬序：一座可自由探索的失重雕塑展场。操控悬浮观测器，发现石、金属与柔性薄膜的三种形态。"><title>悬序 — 失重展场</title></head>
+<body data-mode="intro">
+<canvas id="world" tabindex="0" aria-label="失重展场，WASD移动观测器，拖动环顾，E近看，Space作用装置，R返回入口"></canvas>
+<div class="frame" aria-hidden="true"></div>
+<header>
+ <a class="identity" href="./" aria-label="悬序，回到展览入口"><svg viewBox="0 0 38 38" aria-hidden="true"><ellipse cx="19" cy="19" rx="17" ry="6" transform="rotate(-35 19 19)"/><ellipse cx="19" cy="19" rx="17" ry="6" transform="rotate(35 19 19)"/><circle cx="19" cy="19" r="3"/></svg><span class="brand">悬序<span>FLOATING MATTER</span></span></a>
+ <div class="edition">一场关于重量的想象<br><span>原创交互装置展 · 2026</span></div>
+ <nav aria-label="展览选项">
+  <button id="motion" class="environment-control" aria-pressed="true" aria-label="环境动态"><svg class="environment-orbit" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="12" ry="7" transform="rotate(-35 16 16)"/><circle class="orbit-satellite" cx="25.5" cy="9.5" r="2.2"/></svg><span class="environment-name">环境动态</span><small id="environment-status">开</small></button>
+  <button id="about" class="editorial-command"><span>展览札记</span><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 18 18 4M6 4h12v12"/></svg></button>
+ </nav>
+</header>
+<main id="intro">
+ <div class="eyebrow"><span class="live-dot"></span> THE WEIGHTLESS COLLECTION</div>
+ <h1>当重量，<br>离开物体。</h1>
+ <p>让视线穿过缝隙，让身体游离于重力。<br>以一枚观测器，进入石、金属与薄膜的失重现场。</p>
+ <button id="enter" class="entry-control" aria-label="启动观测器"><span class="entry-orbit"><svg viewBox="0 0 84 84" aria-hidden="true"><circle class="entry-track" cx="42" cy="42" r="35"/><ellipse cx="42" cy="42" rx="40" ry="13" transform="rotate(-37 42 42)"/><path class="entry-arrow" d="M28 56 56 28M35 28h21v21"/><circle cx="71" cy="22" r="2"/></svg></span><span class="entry-copy"><span>启动观测器</span><small>进入失重现场 <i>↗</i></small></span></button>
+ <span class="entry-note"><kbd>W A S D</kbd> 移动 · 鼠标拖动环顾</span>
+</main>
+<div class="opening-caption"><span>01 / 03</span><span>悬石<br><small>STONE, SUSPENDED</small></span><span class="caption-line"></span></div>
+<section class="explore-ui" aria-label="展场导览"><div class="world-location"><span class="live-dot"></span><span id="status" role="status" aria-live="polite">入口 / 自由探索</span></div><div class="index-label">作品目录 <span>COLLECTION / 03</span></div><ol id="index"></ol><button id="home" class="home" aria-label="回到入口"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M17 6H6v11M6 6l12 12"/></svg><span>回到入口</span><kbd>R</kbd></button></section>
+<button id="near" class="target-control" hidden><span class="target-reticle"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 14V4h10M26 4h10v10M36 26v10H26M14 36H4V26"/><circle cx="20" cy="20" r="2"/></svg></span><span class="target-caption"><span id="near-text">悬石</span><small>靠近观赏 <kbd>E</kbd></small></span></button>
+<div class="observer-card"><span class="observer-mark">◉</span><span>观测器 / OBSERVER<br><small id="coordinates">X 02.0 · Z 18.0</small></span><div class="bearing"><span>N</span><i></i></div></div>
+<footer><span id="footer-left">三件装置，一个开放的重力场。</span><div class="key-guide"><span><kbd>WASD</kbd> 移动</span><span>拖动鼠标 环顾</span><span><kbd>Space</kbd> 装置响应</span><button id="help" aria-label="查看操作说明"><span aria-hidden="true">?</span><span>操作</span></button></div><span id="footer-right">EXPLORE AT YOUR OWN PACE <span class="dot-orange">●</span></span></footer>
+<div id="response-dock" class="response-dock" hidden>
+ <button id="react" class="force-control" aria-label="按住作用装置" disabled><span class="force-face"><svg class="force-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="force-track" cx="50" cy="50" r="43"/><circle id="force-progress" class="force-progress" cx="50" cy="50" r="43" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/><path class="force-ticks" d="M50 1v4M99 50h-4M50 99v-4M1 50h4"/></svg><svg class="force-glyph" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 22a13 13 0 0 1 0-12M12 20a8 8 0 0 1 0-8M25 10a13 13 0 0 1 0 12M20 12a8 8 0 0 1 0 8"/><circle cx="16" cy="16" r="2"/></svg></span><span class="force-caption"><small>装置响应</small><span id="response-label">让断片舒展</span><small class="force-instruction">按住 <kbd>SPACE</kbd> <i>·</i> 松开平息</small></span></button>
+</div>
+<button id="detail" class="part-control" aria-label="观察作品细节" hidden disabled><span class="part-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v22M5 16h22"/><circle cx="16" cy="16" r="10"/></svg></span><span class="part-label" id="detail-label">观察切口</span></button>
+<aside id="reading" aria-label="作品详情" hidden>
+ <button id="close-reading" class="close return-control" aria-label="返回探索"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>返回探索</span><kbd>Esc</kbd></button>
+ <div class="reading-body"><div class="work-serial" id="work-serial"></div><h2 id="work-title"></h2><p class="work-en" id="work-en"></p><p class="work-statement" id="work-statement"></p><dl id="work-facts"></dl>
+  <div class="reading-transport"><button id="play-work" class="transport-control" aria-label="暂停装置自动运动"><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg></button><span id="work-motion-status">自动运动中</span><button id="detail-back" class="inline-command" hidden aria-label="返回作品全貌">← 全貌</button><button id="detail-alt" class="inline-command" hidden aria-label="观察作品细节">部位细节 ↗</button></div>
+  <p class="interaction-note" id="interaction-note"></p><div class="reading-line"></div><p id="work-body"></p><span class="original-note">原创概念装置 · 非实体藏品记录</span>
+ </div>
+</aside>
+<dialog id="notes"><button class="close dialog-close" id="close-notes" aria-label="关闭札记"><span>关闭札记</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="eyebrow">CURATOR'S NOTE</div><h2>重量之外，<br>还有另一种秩序。</h2><p>在悬序，石块不再落下，金属沿着空隙折返，薄膜将看不见的气流变成形状。</p><p>三件装置由不同的材质和运动构成。你操控的观测器是一种观看方式：远处辨认轮廓，靠近发现结构，停下，让变化慢慢显现。</p><p class="original-note">本展为原创数字概念展。作品、名称与文字均为本次创作，不对应真实艺术家或实体馆藏。</p><button id="notes-return" class="continue-link">继续观展 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></dialog>
+<dialog id="instructions"><button class="close dialog-close" id="close-help" aria-label="关闭操作说明"><span>关闭说明</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="eyebrow">HOW TO EXPLORE</div><h2>慢一点，也可以。</h2><dl class="instructions-grid"><dt><kbd>W A S D</kbd> / 方向键</dt><dd>沿当前观看方向移动观测器</dd><dt>鼠标拖动</dt><dd>环顾空间；近看时绕作品观察</dd><dt><kbd>E</kbd> / 点击取景标记</dt><dd>进入作品近看与介绍</dd><dt>响应圆环 / <kbd>Space</kbd></dt><dd>按住触发当前装置的响应，松开平息</dd><dt>部位标记</dt><dd>近看细节，再从“全貌”返回</dd><dt><kbd>Esc</kbd></dt><dd>离开近看，恢复探索位置</dd><dt><kbd>R</kbd></dt><dd>返回展场入口</dd></dl><p>也可以直接点选左侧作品名称。导航中按 E，可在抵达后直接近看；移动键接管，Esc取消。装置运动可单独暂停。</p></dialog>
+<div id="failure" hidden><h2>展场暂时无法展开</h2><p>当前图形环境未能启动。你仍可阅读三件作品的介绍，或重试进入。</p><button onclick="location.reload()">重试进入</button><div id="fallback-works"></div></div>
+<script type="module" src="/src/main.mjs"></script>
+</body></html>
